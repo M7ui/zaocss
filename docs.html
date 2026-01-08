@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZaoCSS 样式库文档</title>
+    <link rel="stylesheet" href="zaocss.css">
+    <style>
+        .doc-sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 260px;
+            height: calc(100vh - 80px);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 1.5rem 0;
+        }
+        
+        .doc-sidebar h3 {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+        }
+        
+        .doc-sidebar a {
+            display: block;
+            padding: 0.5rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        
+        .doc-sidebar a:hover,
+        .doc-sidebar a.active {
+            color: var(--primary-color);
+            background: rgba(30, 144, 255, 0.05);
+            border-left-color: var(--primary-color);
+        }
+        
+        .doc-main {
+            margin-left: 260px;
+            padding: 2rem 3rem;
+        }
+        
+        .doc-section {
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .doc-section:last-child {
+            border-bottom: none;
+        }
+        
+        .doc-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .doc-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+        }
+        
+        .doc-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .doc-code {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .doc-code pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+        
+        .doc-example {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 1rem 0 2rem;
+            background: var(--bg-primary);
+        }
+        
+        .doc-example-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .color-swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .color-swatch {
+            width: 120px;
+            text-align: center;
+        }
+        
+        .color-swatch-preview {
+            height: 60px;
+            border-radius: var(--border-radius);
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .color-swatch-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .color-swatch-value {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            font-family: monospace;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+        
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .nav-buttons-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .form-demo {
+            max-width: 500px;
+        }
+        
+        .checkbox-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .table-demo {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table-demo th,
+        .table-demo td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .table-demo th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+        
+        .table-demo tr:hover td {
+            background: var(--bg-secondary);
+        }
+        
+        .tag-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            border-radius: 50px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .tag-primary {
+            background: rgba(30, 144, 255, 0.1);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .tag-success {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-color: #28a745;
+        }
+        
+        .tag-warning {
+            background: rgba(255, 193, 7, 0.1);
+            color: #d39e00;
+            border-color: #d39e00;
+        }
+        
+        .tag-danger {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        .alert-demo {
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+        
+        .alert-info {
+            background: rgba(30, 144, 255, 0.08);
+            border-color: var(--primary-color);
+            color: #0c5460;
+        }
+        
+        .alert-success {
+            background: rgba(40, 167, 69, 0.08);
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.08);
+            border-color: #d39e00;
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.08);
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        @media (max-width: 1024px) {
+            .doc-sidebar {
+                display: none;
+            }
+            
+            .doc-main {
+                margin-left: 0;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="container">
+            <a href="#" class="nav-logo">ZaoCSS</a>
+            <ul class="nav-links">
+                <li><a href="#intro">简介</a></li>
+                <li><a href="#quickstart">快速开始</a></li>
+                <li><a href="#components">组件</a></li>
+                <li><a href="#theming">主题</a></li>
+                <li><a href="#variables">变量</a></li>
+                <li><a href="animat-docs.html">动画文档</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+                ◑
+            </button>
+        </div>
+    </nav>
+
+    <!-- 侧边栏 -->
+    <aside class="doc-sidebar">
+        <h3>快速导航</h3>
+        <a href="#intro">简介</a>
+        <a href="#features">特性</a>
+        <a href="#quickstart">快速开始</a>
+        <a href="#installation">安装方式</a>
+        <a href="#basic-usage">基础用法</a>
+        
+        <h3>组件</h3>
+        <a href="#buttons">按钮</a>
+        <a href="#inputs">输入框</a>
+        <a href="#checkbox">复选框</a>
+        <a href="#cards">卡片</a>
+        <a href="#nav">导航栏</a>
+        <a href="#footer">底部</a>
+        <a href="#grid">网格布局</a>
+        
+        <h3>高级</h3>
+        <a href="#theming">主题切换</a>
+        <a href="#variables">CSS变量</a>
+        <a href="#javascript">JavaScript</a>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="doc-main">
+        <!-- 简介部分 -->
+        <section id="intro" class="doc-section">
+            <h1 class="doc-title">ZaoCSS 样式库</h1>
+            <p class="doc-description">
+                ZaoCSS 是一个轻量级、简洁的 CSS 样式库，采用蓝色+白色主题设计。
+                包含导航栏、内容区、底部、按钮、输入框、复选框、卡片等常用组件，
+                支持响应式布局和暗色主题切换。
+            </p>
+            <div class="nav-buttons-demo">
+                <a href="index.html" class="btn btn-primary">查看示例</a>
+                <a href="zaocss.scss" class="btn btn-outline">下载 SCSS</a>
+                <a href="zaocss.css" class="btn btn-secondary">下载 CSS</a>
+            </div>
+        </section>
+
+        <!-- 特性部分 -->
+        <section id="features" class="doc-section">
+            <h2 class="doc-subtitle">核心特性</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🎨 简洁设计</h4>
+                    <p>蓝色+白色主题，清新简洁的视觉风格</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 响应式</h4>
+                    <p>完美适配桌面端和移动端设备</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌙 暗色主题</h4>
+                    <p>内置暗色主题支持，一键切换</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ 动画效果</h4>
+                    <p>平滑的过渡动画，提升用户体验</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 易定制</h4>
+                    <p>使用 CSS 变量，易于自定义主题</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📦 轻量级</h4>
+                    <p>无依赖，核心样式文件小巧精悍</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快速开始部分 -->
+        <section id="quickstart" class="doc-section">
+            <h2 class="doc-subtitle">快速开始</h2>
+            <p class="doc-description">只需几步即可在项目中使用 ZaoCSS。</p>
+            
+            <h3 id="installation">安装方式</h3>
+            <div class="doc-code">
+                <pre>方式一：直接下载
+1. 下载 zaocss.css 文件
+2. 在 HTML 中引入样式表
+
+&lt;link rel="stylesheet" href="zaocss.css"&gt;
+&lt;script src="zaocss.js"&gt;&lt;/script&gt;</pre>
+            </div>
+            
+            <div class="doc-code">
+                <pre>方式二：使用 npm
+npm install zaocss</pre>
+            </div>
+            
+            <h3 id="basic-usage">基础用法</h3>
+            <p class="doc-description">完整的 HTML 模板结构：</p>
+            <div class="doc-code">
+                <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;我的网站&lt;/title&gt;
+    &lt;link rel="stylesheet" href="zaocss.css"&gt;
+    &lt;script src="zaocss.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class="nav"&gt;
+        &lt;div class="container"&gt;
+            &lt;a href="#" class="nav-logo"&gt;Logo&lt;/a&gt;
+            &lt;ul class="nav-links"&gt;
+                &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;关于&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+    
+    &lt;main class="content"&gt;
+        &lt;div class="container"&gt;
+            &lt;!-- 你的内容 --&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+    
+    &lt;footer class="footer"&gt;
+        &lt;div class="container"&gt;
+            &lt;p&gt;© 2026 公司名称&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 按钮组件 -->
+        <section id="buttons" class="doc-section">
+            <h2 class="doc-subtitle">按钮组件</h2>
+            <p class="doc-description">ZaoCSS 提供了多种样式的按钮，包括主要按钮、次要按钮、轮廓按钮等。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">按钮变体</div>
+                <div class="nav-buttons-demo">
+                    <button class="btn btn-primary">主要按钮</button>
+                    <button class="btn btn-secondary">次要按钮</button>
+                    <button class="btn btn-outline">轮廓按钮</button>
+                    <button class="btn btn-light">浅色按钮</button>
+                    <button class="btn btn-dark">深色按钮</button>
+                    <button class="btn btn-ghost">幽灵按钮</button>
+                </div>
+            </div>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">按钮尺寸</div>
+                <div class="nav-buttons-demo">
+                    <button class="btn btn-primary btn-sm">小按钮</button>
+                    <button class="btn btn-primary">默认尺寸</button>
+                    <button class="btn btn-primary btn-lg">大按钮</button>
+                </div>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;!-- 按钮变体 --&gt;
+&lt;button class="btn btn-primary"&gt;主要按钮&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;次要按钮&lt;/button&gt;
+&lt;button class="btn btn-outline"&gt;轮廓按钮&lt;/button&gt;
+&lt;button class="btn btn-light"&gt;浅色按钮&lt;/button&gt;
+&lt;button class="btn btn-dark"&gt;深色按钮&lt;/button&gt;
+&lt;button class="btn btn-ghost"&gt;幽灵按钮&lt;/button&gt;
+
+&lt;!-- 按钮尺寸 --&gt;
+&lt;button class="btn btn-primary btn-sm"&gt;小按钮&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;默认按钮&lt;/button&gt;
+&lt;button class="btn btn-primary btn-lg"&gt;大按钮&lt;/button&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 输入框组件 -->
+        <section id="inputs" class="doc-section">
+            <h2 class="doc-subtitle">输入框组件</h2>
+            <p class="doc-description">支持多种类型的输入框，包含焦点和悬停效果。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">输入框示例</div>
+                <div class="form-demo">
+                    <div class="form-group">
+                        <label class="form-label">文本输入</label>
+                        <input type="text" class="input" placeholder="请输入文本">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">邮箱输入</label>
+                        <input type="email" class="input" placeholder="请输入邮箱">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">密码输入</label>
+                        <input type="password" class="input" placeholder="请输入密码">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;div class="form-group"&gt;
+    &lt;label class="form-label"&gt;标签名称&lt;/label&gt;
+    &lt;input type="text" class="input" placeholder="占位文本"&gt;
+&lt;/div&gt;
+
+&lt;!-- 支持所有标准 input 类型 --&gt;
+&lt;input type="email" class="input"&gt;
+&lt;input type="password" class="input"&gt;
+&lt;input type="number" class="input"&gt;
+&lt;input type="tel" class="input"&gt;
+&lt;input type="url" class="input"&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 复选框组件 -->
+        <section id="checkbox" class="doc-section">
+            <h2 class="doc-subtitle">复选框组件</h2>
+            <p class="doc-description">自定义样式的复选框，支持选中状态和焦点效果。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">复选框示例</div>
+                <div class="checkbox-demo">
+                    <label class="checkbox">
+                        <input type="checkbox">
+                        <span class="checkbox-custom"></span>
+                        <span>选项一</span>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" checked>
+                        <span class="checkbox-custom"></span>
+                        <span>选项二（已选中）</span>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" disabled>
+                        <span class="checkbox-custom"></span>
+                        <span>禁用选项</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;label class="checkbox"&gt;
+    &lt;input type="checkbox"&gt;
+    &lt;span class="checkbox-custom"&gt;&lt;/span&gt;
+    &lt;span&gt;选项标签&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- 选中状态 --&gt;
+&lt;label class="checkbox"&gt;
+    &lt;input type="checkbox" checked&gt;
+    &lt;span class="checkbox-custom"&gt;&lt;/span&gt;
+    &lt;span&gt;已选中&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- 禁用状态 --&gt;
+&lt;label class="checkbox"&gt;
+    &lt;input type="checkbox" disabled&gt;
+    &lt;span class="checkbox-custom"&gt;&lt;/span&gt;
+    &lt;span&gt;禁用&lt;/span&gt;
+&lt;/label&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 卡片组件 -->
+        <section id="cards" class="doc-section">
+            <h2 class="doc-subtitle">卡片组件</h2>
+            <p class="doc-description">灵活的卡片布局，可包含头部、内容和底部区域。</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">基础卡片</h3>
+                        <p class="card-subtitle">卡片副标题</p>
+                    </div>
+                    <div class="card-body">
+                        <p>卡片内容区域，可以放置文本、图片、表单等各种内容。</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-secondary">取消</button>
+                        <button class="btn btn-primary">确定</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">简洁卡片</h3>
+                        <p>只有内容区域的简洁卡片，适合展示简单信息。</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">信息展示</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+                        <div class="tag-demo mt-3">
+                            <span class="tag tag-primary">标签一</span>
+                            <span class="tag tag-success">标签二</span>
+                            <span class="tag tag-warning">标签三</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;!-- 完整卡片 --&gt;
+&lt;div class="card"&gt;
+    &lt;div class="card-header"&gt;
+        &lt;h3 class="card-title"&gt;标题&lt;/h3&gt;
+        &lt;p class="card-subtitle"&gt;副标题&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;p&gt;卡片内容...&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="card-footer"&gt;
+        &lt;button class="btn btn-secondary"&gt;取消&lt;/button&gt;
+        &lt;button class="btn btn-primary"&gt;确定&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 简洁卡片 --&gt;
+&lt;div class="card"&gt;
+    &lt;div class="card-body"&gt;
+        &lt;h3 class="card-title"&gt;标题&lt;/h3&gt;
+        &lt;p&gt;内容...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 导航栏 -->
+        <section id="nav" class="doc-section">
+            <h2 class="doc-subtitle">导航栏</h2>
+            <p class="doc-description">固定顶部的导航栏，支持 Logo、链接和主题切换按钮。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">导航栏结构</div>
+                <nav class="nav" style="position: relative;">
+                    <div class="container">
+                        <a href="#" class="nav-logo">Logo</a>
+                        <ul class="nav-links">
+                            <li><a href="#">首页</a></li>
+                            <li><a href="#">产品</a></li>
+                            <li><a href="#">关于</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;nav class="nav"&gt;
+    &lt;div class="container"&gt;
+        &lt;a href="#" class="nav-logo"&gt;Logo&lt;/a&gt;
+        &lt;ul class="nav-links"&gt;
+            &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;产品&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;关于&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <section id="footer" class="doc-section">
+            <h2 class="doc-subtitle">底部组件</h2>
+            <p class="doc-description">页面底部的版权信息和链接区域。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">底部示例</div>
+                <footer class="footer" style="margin-top: 0; position: relative;">
+                    <div class="container">
+                        <p>ZaoCSS 样式库</p>
+                        <p class="text-light">版本 v0.0.1 | 作者 Cupcat</p>
+                        <p class="text-light">© 2026 www.zaocss.top</p>
+                    </div>
+                </footer>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;footer class="footer"&gt;
+    &lt;div class="container"&gt;
+        &lt;p&gt;站点名称&lt;/p&gt;
+        &lt;p&gt;附加信息&lt;/p&gt;
+        &lt;p&gt;© 2026 版权信息&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/footer&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 网格布局 -->
+        <section id="grid" class="doc-section">
+            <h2 class="doc-subtitle">网格布局</h2>
+            <p class="doc-description">响应式网格系统，自动适配不同屏幕尺寸。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">三列网格</div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">项目一</h4>
+                            <p>网格项内容</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">项目二</h4>
+                            <p>网格项内容</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">项目三</h4>
+                            <p>网格项内容</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;div class="grid"&gt;
+    &lt;div class="card"&gt;
+        &lt;div class="card-body"&gt;
+            &lt;h4 class="card-title"&gt;项目一&lt;/h4&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="card"&gt;
+        &lt;div class="card-body"&gt;
+            &lt;h4 class="card-title"&gt;项目二&lt;/h4&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="card"&gt;
+        &lt;div class="card-body"&gt;
+            &lt;h4 class="card-title"&gt;项目三&lt;/h4&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 主题切换 -->
+        <section id="theming" class="doc-section">
+            <h2 class="doc-subtitle">主题切换</h2>
+            <p class="doc-description">ZaoCSS 支持亮色和暗色主题切换，可以通过添加 CSS 类实现。</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">主题切换示例</div>
+                <p>点击右上角的主题切换按钮或在 body 上添加 <code>theme-dark</code> 类：</p>
+                <div class="nav-buttons-demo mt-3">
+                    <button class="btn btn-primary" onclick="document.body.classList.remove('theme-dark')">
+                        亮色主题
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.body.classList.add('theme-dark')">
+                        暗色主题
+                    </button>
+                </div>
+            </div>
+            
+            <div class="doc-code">
+                <pre>&lt;!-- 亮色主题（默认） --&gt;
+&lt;body&gt;
+
+&lt;!-- 暗色主题 --&gt;
+&lt;body class="theme-dark"&gt;
+
+&lt;!-- JavaScript 切换 --&gt;
+&lt;button id="themeToggle"&gt;切换主题&lt;/button&gt;
+
+&lt;script&gt;
+document.getElementById('themeToggle').addEventListener('click', () => {
+    document.body.classList.toggle('theme-dark');
+});
+&lt;/script&gt;</pre>
+            </div>
+        </section>
+
+        <!-- CSS变量 -->
+        <section id="variables" class="doc-section">
+            <h2 class="doc-subtitle">CSS 变量</h2>
+            <p class="doc-description">ZaoCSS 使用 CSS 变量系统，允许你轻松自定义主题。</p>
+            
+            <h3>主题色变量</h3>
+            <div class="color-swatches">
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background: #1E90FF;"></div>
+                    <div class="color-swatch-name">primary-color</div>
+                    <div class="color-swatch-value">#1E90FF</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background: #4169E1;"></div>
+                    <div class="color-swatch-name">primary-hover</div>
+                    <div class="color-swatch-value">#4169E1</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background: #87CEFA;"></div>
+                    <div class="color-swatch-name">primary-light</div>
+                    <div class="color-swatch-value">#87CEFA</div>
+                </div>
+            </div>
+            
+            <h3>自定义主题</h3>
+            <div class="doc-code">
+                <pre>&lt;style&gt;
+:root {
+    /* 修改主题色 */
+    --primary-color: #ff6b6b;
+    --primary-hover: #ee5a5a;
+    
+    /* 修改背景色 */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    
+    /* 修改圆角 */
+    --border-radius: 8px;
+    
+    /* 修改阴影 */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+&lt;/style&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 动画库 -->
+        <section id="animat" class="doc-section">
+            <h2 class="doc-subtitle">Animat 动画库</h2>
+            <p class="doc-description">Animat 是 ZaoCSS 配套的动画库，提供丰富的 CSS 动画类和 JavaScript API。</p>
+            
+            <h3>CSS 动画类</h3>
+            <p class="doc-description">直接添加 CSS 类即可使用动画效果：</p>
+            
+            <div class="doc-example">
+                <div class="doc-example-title">淡入动画</div>
+                <div class="nav-buttons-demo">
+                    <div class="btn btn-primary anim-fade-in">淡入</div>
+                    <div class="btn btn-secondary anim-fade-in anim-delay-200">淡入延迟</div>
+                    <div class="btn btn-outline anim-fade-in-down">淡入向下</div>
+                    <div class="btn btn-light anim-fade-in-up">淡入向上</div>
+                </div>
+            </div>
+            
+            <h3>JavaScript API</h3>
+            <p class="doc-description">使用 JavaScript API 创建复杂的动画效果：</p>
+            
+            <div class="doc-code">
+                <pre>// 基础动画
+Animate.<span class="code-property">to</span>(element, {
+<span class="code-property">  opacity</span>: <span class="code-value">1</span>,
+<span class="code-property">  translateX</span>: <span class="code-value">100</span>,
+<span class="code-property">  scale</span>: <span class="code-value">1.2</span>
+}, {
+<span class="code-property">  duration</span>: <span class="code-value">500</span>,
+<span class="code-property">  easing</span>: <span class="code-string">'easeOutQuad'</span>
+});
+
+// 便捷方法
+Animate.<span class="code-property">fadeIn</span>(element);
+Animate.<span class="code-property">pulse</span>(element);
+Animate.<span class="code-property">shake</span>(element);
+Animate.<span class="code-property">bounce</span>(element);
+Animate.<span class="code-property">rotate</span>(element, 360);
+
+// 高级功能
+Animate.<span class="code-property">countUp</span>(counterElement, {
+<span class="code-property">  start</span>: <span class="code-value">0</span>,
+<span class="code-property">  end</span>: <span class="code-value">100</span>,
+<span class="code-property">  duration</span>: <span class="code-value">2000</span>
+});
+
+// 时间轴动画
+const timeline = Animate.<span class="code-property">timeline</span>();
+timeline
+  .to(element1, { <span class="code-property">opacity</span>: <span class="code-value">1</span> })
+  .to(element2, { <span class="code-property">translateY</span>: <span class="code-value">50</span> })
+  .call(() => console.log('动画完成'));
+timeline.<span class="code-property">play</span>();</pre>
+            </div>
+            
+            <h3>动画类参考</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">淡入淡出</h4>
+                        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                            <li>.anim-fade-in</li>
+                            <li>.anim-fade-out</li>
+                            <li>.anim-fade-in-up</li>
+                            <li>.anim-fade-in-down</li>
+                            <li>.anim-fade-in-left</li>
+                            <li>.anim-fade-in-right</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">缩放动画</h4>
+                        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                            <li>.anim-zoom-in</li>
+                            <li>.anim-pulse</li>
+                            <li>.anim-breathe</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">旋转动画</h4>
+                        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                            <li>.anim-rotate</li>
+                            <li>.anim-rotate-in</li>
+                            <li>.anim-swing</li>
+                            <li>.anim-wobble</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">其他动画</h4>
+                        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                            <li>.anim-bounce</li>
+                            <li>.anim-shake</li>
+                            <li>.anim-flash</li>
+                            <li>.anim-slide-in-left</li>
+                            <li>.anim-slide-in-right</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>使用方法</h3>
+            <div class="doc-code">
+                <pre>&lt;!-- 引入动画库 --&gt;
+&lt;link rel="stylesheet" href="animat.css"&gt;
+&lt;script src="animat.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- CSS 动画示例 --&gt;
+&lt;div class="anim-fade-in anim-delay-300"&gt;内容&lt;/div&gt;
+
+&lt;!-- JavaScript 动画示例 --&gt;
+&lt;button id="animateBtn"&gt;点击动画&lt;/button&gt;
+&lt;script&gt;
+document.getElementById('animateBtn').addEventListener('click', () => {
+    const element = document.querySelector('.target');
+    Animate.pulse(element);
+});
+&lt;/script&gt;</pre>
+            </div>
+            
+            <div class="nav-buttons-demo mt-4">
+                <a href="animat-demo.html" class="btn btn-primary">查看动画演示</a>
+                <a href="animat.css" class="btn btn-secondary">查看 CSS 源码</a>
+            </div>
+        </section>
+        
+        <!-- JavaScript -->
+        <section id="javascript" class="doc-section">
+            <h2 class="doc-subtitle">JavaScript 交互</h2>
+            <p class="doc-description">ZaoCSS.js 提供了丰富的交互效果。</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>按钮波纹效果</h4>
+                    <p>点击按钮时产生水波纹扩散动画</p>
+                </div>
+                <div class="feature-card">
+                    <h4>磁性卡片</h4>
+                    <p>鼠标靠近时卡片跟随倾斜</p>
+                </div>
+                <div class="feature-card">
+                    <h4>导航栏滚动</h4>
+                    <p>滚动页面时导航栏背景变化</p>
+                </div>
+                <div class="feature-card">
+                    <h4>主题切换</h4>
+                    <p>一键切换明暗主题</p>
+                </div>
+            </div>
+            
+            <h3>主题切换</h3>
+            <div class="doc-code">
+                <pre>// 在页面中添加主题切换按钮
+&lt;button class="theme-toggle" id="themeToggle"&gt;◑&lt;/button&gt;
+
+// 引入 zaocss.js 后自动启用以下功能：
+// 1. 按钮点击波纹效果
+// 2. 磁性卡片效果
+// 3. 导航栏滚动效果
+// 4. 主题切换功能</pre>
+            </div>
+
+            <h3>磁性卡片（Mouse-Attract Card）</h3>
+            <p class="doc-description">简单的 CSS + JS 组合实现，自动在 <code>.magnet-wrap</code> 中为每个 <code>.magnet-card</code> 添加鼠标吸附交互；若用户设置了 <code>prefers-reduced-motion</code>，则会自动禁用交互。</p>
+            <div class="doc-code">
+                <pre>&lt;!-- 将卡片包裹为 magnet-card --&gt;
+&lt;div class="magnet-wrap"&gt;
+  &lt;div class="magnet-card"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h4 class="card-title"&gt;标题&lt;/h4&gt;
+        &lt;p&gt;描述...&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 无需额外 JS，已在 zaocss.js 中自动初始化 --&gt;</pre>
+            </div>
+        </section>
+
+        <!-- 附录 -->
+        <section id="appendix" class="doc-section">
+            <h2 class="doc-subtitle">附录</h2>
+            
+            <h3>工具类参考</h3>
+            <div class="doc-code">
+                <pre>// 间距
+.mt-1, .mt-2, .mt-3, .mt-4  // 上边距
+.mb-1, .mb-2, .mb-3, .mb-4  // 下边距
+.ml-1, .ml-2                // 左边距
+.mr-1, .mr-2                // 右边距
+
+// 文本
+.text-center   // 居中对齐
+.text-left     // 左对齐
+.text-right    // 右对齐
+.text-primary  // 主色文字
+.text-secondary// 次要文字
+.text-light    // 浅色文字
+
+// Flex
+.d-flex        // Flex 容器
+.align-center  // 垂直居中
+.justify-center// 水平居中
+.justify-between// 两端对齐
+.flex-wrap     // 换行
+.gap-1, .gap-2 // 间距</pre>
+            </div>
+            
+            <h3>浏览器支持</h3>
+            <p class="doc-description">ZaoCSS 支持所有现代浏览器：</p>
+            <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                <li>Chrome 60+</li>
+                <li>Firefox 55+</li>
+                <li>Safari 11+</li>
+                <li>Edge 79+</li>
+            </ul>
+            
+            <h3>开源协议</h3>
+            <p class="doc-description">ZaoCSS 采用 MIT 开源协议，允许个人和商业使用与修改。</p>
+            
+            <div class="nav-buttons-demo mt-4">
+                <a href="https://github.com/yourusername/zaocss" class="btn btn-outline">GitHub</a>
+                <a href="zaocss.scss" class="btn btn-secondary">下载 SCSS</a>
+                <a href="zaocss.css" class="btn btn-primary">下载 CSS</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="zaocss.js"></script>
+    <script>
+        // 侧边栏滚动高亮
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.doc-sidebar a');
+
+        function highlightNav() {
+            const scrollY = window.scrollY;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightNav);
+    </script>
+</body>
+</html>

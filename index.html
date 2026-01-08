@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZaoCSS - 简单、轻量、现代的CSS样式库</title>
+    <link rel="stylesheet" href="zaocss.css">
+    <script src="zaocss.js" defer></script>
+    <style>
+        /* 仅用于文档页面的额外样式 */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .code-block {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="nav-logo">ZaoCSS</a>
+            <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+            <button class="theme-toggle" aria-label="切换主题" aria-pressed="false">🌙</button>
+            <ul class="nav-links" role="menubar">
+                <li><a href="#features">特性</a></li>
+                <li><a href="#usage">使用指南</a></li>
+                <li><a href="#components">组件预览</a></li>
+                <li><a href="docs.html">文档</a></li>
+                <li><a href="animat-demo.html">动画演示</a></li>
+                <li><a href="animat-docs.html">动画文档</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 内容区 -->
+    <main class="content">
+        <div class="container">
+            <!-- 首页横幅 -->
+            <section class="hero">
+                <h1 class="text-primary" style="font-size: 3rem; margin-bottom: 1rem;">ZaoCSS</h1>
+                <p class="text-secondary" style="font-size: 1.25rem; margin-bottom: 2rem;">一个简单、轻量、现代的 CSS 样式库，专注于可访问性与开发体验。</p>
+                <div class="d-flex justify-center gap-2 flex-wrap">
+                    <a href="docs.html" class="btn btn-primary btn-lg">查看文档</a>
+                    <a href="animat-demo.html" class="btn btn-secondary btn-lg">动画演示</a>
+                </div>
+            </section>
+
+            <!-- 设计介绍 -->
+            <section class="design-intro">
+                <h3>简洁设计理念</h3>
+                <ul>
+                    <li>采用蓝色+白色主题，简洁清爽，适合各类网站</li>
+                    <li>响应式设计，完美适配从手机到桌面的各种设备</li>
+                    <li>专注于可访问性，遵循 WAI-ARIA 标准</li>
+                    <li>轻量高效，核心 CSS 仅几 KB</li>
+                    <li>内置暗色模式支持，自动跟随系统偏好</li>
+                </ul>
+            </section>
+
+            <!-- 核心特性 -->
+            <section id="features" class="mb-4">
+                <h2 class="text-center mb-4">核心特性</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <span class="feature-icon">🎨</span>
+                            <h3 class="card-title">现代化设计</h3>
+                            <p>采用最新的设计趋势，美观大方</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <span class="feature-icon">⚡</span>
+                            <h3 class="card-title">极速加载</h3>
+                            <p>轻量级代码，加载速度快</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <span class="feature-icon">📱</span>
+                            <h3 class="card-title">响应式布局</h3>
+                            <p>适配各种屏幕尺寸</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <span class="feature-icon">♿</span>
+                            <h3 class="card-title">无障碍访问</h3>
+                            <p>支持键盘导航和屏幕阅读器</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 磁性卡片演示 -->
+            <section id="magnet" class="mb-4">
+                <h3>磁性卡片效果</h3>
+                <p class="text-secondary">鼠标靠近时卡片会跟随鼠标倾斜，增强交互体验</p>
+
+                <div class="magnet-wrap">
+                    <div class="magnet-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">导航栏</h4>
+                                <p>固定顶部，滚动时背景变化</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="magnet-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">按钮组件</h4>
+                                <p>多种样式和尺寸可选</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="magnet-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">卡片设计</h4>
+                                <p>灵活的卡片布局</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="magnet-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">表单元素</h4>
+                                <p>美观易用的表单控件</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="magnet-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">动画效果</h4>
+                                <p>丰富的动画库支持</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="magnet-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">暗色主题</h4>
+                                <p>一键切换明暗主题</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 快速链接 -->
+            <section class="mb-4">
+                <h2 class="text-center mb-4">快速链接</h2>
+                <div class="d-flex justify-center gap-3 flex-wrap">
+                    <a href="docs.html" class="btn btn-primary">详细文档</a>
+                    <a href="animat-demo.html" class="btn btn-secondary">动画演示</a>
+                    <a href="zaocss.css" class="btn btn-outline">查看 CSS</a>
+                    <a href="zaocss.js" class="btn btn-outline">查看 JS</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="container">
+            <p>ZaoCSS - 简单CSS样式库</p>
+            <p>版本：v0.0.1(beta) | 作者：Cupcat</p>
+            <p>© 2026 www.zaocss.top. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

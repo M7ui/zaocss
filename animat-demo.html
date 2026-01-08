@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animat 动画库演示</title>
+    <link rel="stylesheet" href="animat.css">
+    <link rel="stylesheet" href="zaocss.css">
+    <style>
+        .demo-section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .demo-section:last-child {
+            border-bottom: none;
+        }
+        
+        .demo-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .demo-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .demo-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        .demo-box {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: var(--border-radius);
+            margin: 0 auto 1rem;
+        }
+        
+        .demo-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .demo-large {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .demo-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+        
+        .code-block code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-property { color: #9cdcfe; }
+        .code-value { color: #4ec9b0; }
+        
+        .js-demo-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .js-demo-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .js-demo-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+        }
+        
+        .js-demo-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            border-radius: var(--border-radius);
+        }
+        
+        .js-demo-controls {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .easing-demo {
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+            height: 150px;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+        }
+        
+        .easing-bar {
+            flex: 1;
+            height: 30px;
+            background: var(--primary-color);
+            border-radius: var(--border-radius);
+            transform-origin: bottom;
+        }
+        
+        .performance-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+        }
+        
+        .perf-dot {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="container">
+            <a href="#" class="nav-logo">Animat</a>
+            <ul class="nav-links">
+                <li><a href="#css-animations">CSS 动画</a></li>
+                <li><a href="#js-animations">JS 动画</a></li>
+                <li><a href="#easings">缓动函数</a></li>
+                <li><a href="animat-docs.html">动画文档</a></li>
+                <li><a href="docs.html">ZaoCSS 文档</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="content">
+        <div class="container">
+            <!-- 标题区 -->
+            <section class="text-center mb-4" style="padding: 4rem 0;">
+                <h1 class="text-primary" style="font-size: 3rem; margin-bottom: 1rem;">Animat 动画库</h1>
+                <p class="text-secondary" style="font-size: 1.25rem;">通用 CSS + JavaScript 动画库</p>
+                <div class="nav-buttons-demo" style="justify-content: center; margin-top: 2rem;">
+                    <a href="animat.css" class="btn btn-primary">下载 CSS</a>
+                    <a href="animat.js" class="btn btn-outline">下载 JS</a>
+                </div>
+            </section>
+
+            <!-- CSS 动画演示 -->
+            <section id="css-animations" class="demo-section">
+                <h2 class="demo-title">CSS 动画效果</h2>
+                <p class="demo-description">直接添加 CSS 类即可使用丰富的动画效果</p>
+                
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">淡入动画</h3>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in"></div>
+                        <div class="demo-label">fade-in</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in-down"></div>
+                        <div class="demo-label">fade-in-down</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in-up"></div>
+                        <div class="demo-label">fade-in-up</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in-left"></div>
+                        <div class="demo-label">fade-in-left</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in-right"></div>
+                        <div class="demo-label">fade-in-right</div>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">缩放动画</h3>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-box anim-zoom-in"></div>
+                        <div class="demo-label">zoom-in</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-pulse"></div>
+                        <div class="demo-label">pulse</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-breathe"></div>
+                        <div class="demo-label">breathe</div>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">弹跳动画</h3>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-box anim-bounce-in"></div>
+                        <div class="demo-label">bounce-in</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-bounce"></div>
+                        <div class="demo-label">bounce</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-bounce-in-up"></div>
+                        <div class="demo-label">bounce-in-up</div>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">旋转动画</h3>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-box anim-rotate"></div>
+                        <div class="demo-label">rotate</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-rotate-in"></div>
+                        <div class="demo-label">rotate-in</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-swing"></div>
+                        <div class="demo-label">swing</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-wobble"></div>
+                        <div class="demo-label">wobble</div>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">其他动画</h3>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-box anim-shake"></div>
+                        <div class="demo-label">shake</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-flash"></div>
+                        <div class="demo-label">flash</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-flip-in-x"></div>
+                        <div class="demo-label">flip-in-x</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-slide-in-left"></div>
+                        <div class="demo-label">slide-in-left</div>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">延迟动画</h3>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in anim-delay-100"></div>
+                        <div class="demo-label">delay-100ms</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in anim-delay-200"></div>
+                        <div class="demo-label">delay-200ms</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in anim-delay-300"></div>
+                        <div class="demo-label">delay-300ms</div>
+                    </div>
+                    <div class="demo-item">
+                        <div class="demo-box anim-fade-in anim-delay-500"></div>
+                        <div class="demo-label">delay-500ms</div>
+                    </div>
+                </div>
+                
+                <div class="code-block">
+                    <code>
+                        <span class="code-comment">&lt;!-- 使用 CSS 动画 --&gt;</span><br>
+                        <span class="code-tag">&lt;div</span> <span class="code-property">class</span>=<span class="code-string">"demo-box anim-fade-in"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;/div&gt;</span><br><br>
+                        <span class="code-comment">&lt;!-- 带延迟的动画 --&gt;</span><br>
+                        <span class="code-tag">&lt;div</span> <span class="code-property">class</span>=<span class="code-string">"anim-fade-in-up anim-delay-300 anim-forwards"</span><span class="code-tag">&gt;</span><span class="code-tag">&lt;/div&gt;</span>
+                    </code>
+                </div>
+            </section>
+
+            <!-- JavaScript 动画演示 -->
+            <section id="js-animations" class="demo-section">
+                <h2 class="demo-title">JavaScript 动画</h2>
+                <p class="demo-description">使用 Animate.to() 方法创建流畅的动画效果</p>
+                
+                <div class="js-demo-section">
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div class="js-demo-box" id="box1"></div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="animateFadeIn()">淡入</button>
+                            <button class="btn btn-secondary btn-sm" onclick="animateFadeOut()">淡出</button>
+                            <button class="btn btn-outline btn-sm" onclick="animateReset()">重置</button>
+                        </div>
+                    </div>
+                    
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div class="js-demo-box" id="box2"></div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="animateScale()">缩放</button>
+                            <button class="btn btn-secondary btn-sm" onclick="animatePulse()">脉冲</button>
+                            <button class="btn btn-outline btn-sm" onclick="animateReset()">重置</button>
+                        </div>
+                    </div>
+                    
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div class="js-demo-box" id="box3"></div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="animateTranslate()">移动</button>
+                            <button class="btn btn-secondary btn-sm" onclick="animateShake()">抖动</button>
+                            <button class="btn btn-outline btn-sm" onclick="animateBounce()">弹跳</button>
+                        </div>
+                    </div>
+                    
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div class="js-demo-box" id="box4"></div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="animateRotate()">旋转</button>
+                            <button class="btn btn-secondary btn-sm" onclick="animateRotate3d()">3D 旋转</button>
+                            <button class="btn btn-outline btn-sm" onclick="animateReset()">重置</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin: 2rem 0 1rem;">高级动画</h3>
+                <div class="js-demo-section">
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);" id="counter">0</div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="animateCountUp()">数字递增</button>
+                        </div>
+                    </div>
+                    
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div class="js-demo-box" id="parallaxBox"></div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="startParallax()">视差效果</button>
+                            <button class="btn btn-secondary btn-sm" onclick="stopParallax()">停止</button>
+                        </div>
+                    </div>
+                    
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div class="js-demo-box" id="marqueeBox" style="width: 60px; height: 60px;"></div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="startMarquee()">跑马灯</button>
+                            <button class="btn btn-secondary btn-sm" onclick="stopMarquee()">停止</button>
+                        </div>
+                    </div>
+                    
+                    <div class="js-demo-card">
+                        <div class="js-demo-preview">
+                            <div style="font-size: 1.25rem; font-weight: 500;" id="typewriter" data-text="等待打字效果...">等待打字效果...</div>
+                        </div>
+                        <div class="js-demo-controls">
+                            <button class="btn btn-primary btn-sm" onclick="animateTypewriter()">打字机</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="code-block">
+                    <code>
+                        <span class="code-comment">// 基础动画</span><br>
+                        Animate.<span class="code-property">to</span>(element, {<br>
+                        &nbsp;&nbsp;<span class="code-property">opacity</span>: <span class="code-value">1</span>,<br>
+                        &nbsp;&nbsp;<span class="code-property">translateX</span>: <span class="code-value">100</span>,<br>
+                        &nbsp;&nbsp;<span class="code-property">scale</span>: <span class="code-value">1.2</span><br>
+                        }, {<br>
+                        &nbsp;&nbsp;<span class="code-property">duration</span>: <span class="code-value">500</span>,<br>
+                        &nbsp;&nbsp;<span class="code-property">easing</span>: <span class="code-string">'easeOutQuad'</span>,<br>
+                        &nbsp;&nbsp;<span class="code-property">complete</span>: () => {}<br>
+                        });<br><br>
+                        <span class="code-comment">// 便捷方法</span><br>
+                        Animate.<span class="code-property">fadeIn</span>(element);<br>
+                        Animate.<span class="code-property">fadeOut</span>(element);<br>
+                        Animate.<span class="code-property">pulse</span>(element);<br>
+                        Animate.<span class="code-property">shake</span>(element);
+                    </code>
+                </div>
+            </section>
+
+            <!-- 缓动函数演示 -->
+            <section id="easings" class="demo-section">
+                <h2 class="demo-title">缓动函数</h2>
+                <p class="demo-description">内置 20+ 种缓动函数，满足各种动画需求</p>
+                
+                <div class="easing-demo">
+                    <div class="easing-bar" id="easeLinear"></div>
+                    <div class="easing-bar" id="easeInQuad"></div>
+                    <div class="easing-bar" id="easeOutQuad"></div>
+                    <div class="easing-bar" id="easeInOutQuad"></div>
+                    <div class="easing-bar" id="easeBounce"></div>
+                </div>
+                
+                <div class="demo-btn-group">
+                    <button class="btn btn-primary" onclick="playEasings()">播放所有缓动</button>
+                    <button class="btn btn-secondary" onclick="playElastic()">弹性效果</button>
+                </div>
+                
+                <h3 style="font-size: 1.125rem; margin: 2rem 0 1rem;">可用缓动函数</h3>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">线性</h4>
+                            <p class="text-secondary">linear</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">二次方</h4>
+                            <p class="text-secondary">easeInQuad, easeOutQuad, easeInOutQuad</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">三次方</h4>
+                            <p class="text-secondary">easeInCubic, easeOutCubic, easeInOutCubic</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">弹性</h4>
+                            <p class="text-secondary">easeInElastic, easeOutElastic</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">回退</h4>
+                            <p class="text-secondary">easeInBack, easeOutBack, easeInOutBack</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">弹跳</h4>
+                            <p class="text-secondary">bounce, bounceOut</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文档链接 -->
+            <section id="docs" class="demo-section">
+                <h2 class="demo-title">文档</h2>
+                <p class="demo-description">完整的 API 文档和使用指南</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">CSS 动画</h4>
+                            <p class="text-secondary mb-3">直接使用 CSS 类名，无需 JavaScript</p>
+                            <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                                <li>淡入淡出：.anim-fade-in, .anim-fade-out</li>
+                                <li>缩放：.anim-zoom-in, .anim-pulse</li>
+                                <li>弹跳：.anim-bounce, .anim-bounce-in</li>
+                                <li>旋转：.anim-rotate, .anim-rotate-in</li>
+                                <li>延迟：.anim-delay-100 ~ .anim-delay-1000</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">JavaScript API</h4>
+                            <p class="text-secondary mb-3">灵活的编程式动画控制</p>
+                            <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                                <li>Animate.to(el, props, options)</li>
+                                <li>Animate.from(el, props, options)</li>
+                                <li>Animate.timeline()</li>
+                                <li>Animate.countUp(el, options)</li>
+                                <li>Animate.typewriter(el, options)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons-demo mt-4">
+                    <a href="docs.html" class="btn btn-primary">完整文档</a>
+                    <a href="zaocss.css" class="btn btn-secondary">CSS 文件</a>
+                    <a href="animat.css" class="btn btn-outline">动画 CSS</a>
+                    <a href="animat.js" class="btn btn-outline">动画 JS</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Animat 动画库 v1.0.0</p>
+            <p>© 2026 www.zaocss.top</p>
+        </div>
+    </footer>
+
+    <script src="animat.js"></script>
+    <script>
+        // 重置所有方块
+        function resetBox(id) {
+            const box = document.getElementById(id);
+            Animate.set(box, {
+                opacity: 1,
+                scale: 1,
+                translateX: 0,
+                translateY: 0,
+                rotate: 0
+            });
+        }
+        
+        function animateReset() {
+            resetBox('box1');
+            resetBox('box2');
+            resetBox('box3');
+            resetBox('box4');
+        }
+        
+        // 淡入淡出
+        function animateFadeIn() {
+            const box = document.getElementById('box1');
+            Animate.set(box, { opacity: 0 });
+            Animate.fadeIn(box, { duration: 500 });
+        }
+        
+        function animateFadeOut() {
+            Animate.fadeOut(document.getElementById('box1'), { duration: 500 });
+        }
+        
+        // 缩放
+        function animateScale() {
+            Animate.to(document.getElementById('box2'), { scale: 1.5 }, { duration: 300 });
+        }
+        
+        function animatePulse() {
+            Animate.pulse(document.getElementById('box2'), { duration: 500 });
+        }
+        
+        // 移动
+        function animateTranslate() {
+            Animate.to(document.getElementById('box3'), { translateX: 50 }, { duration: 500 })
+                .then(() => {
+                    return Animate.to(document.getElementById('box3'), { translateX: 0 }, { duration: 500 });
+                });
+        }
+        
+        function animateShake() {
+            animateReset();
+            Animate.shake(document.getElementById('box3'), { duration: 800 });
+        }
+        
+        function animateBounce() {
+            animateReset();
+            Animate.bounce(document.getElementById('box3'));
+        }
+        
+        // 旋转
+        function animateRotate() {
+            Animate.rotate(document.getElementById('box4'), 360, { duration: 1000 });
+        }
+        
+        function animateRotate3d() {
+            Animate.to(document.getElementById('box4'), { rotateX: 360 }, { duration: 1000 });
+        }
+        
+        // 数字递增
+        function animateCountUp() {
+            const counter = document.getElementById('counter');
+            counter.textContent = '0';
+            Animate.countUp(counter, {
+                start: 0,
+                end: 100,
+                duration: 2000,
+                decimal: 0
+            });
+        }
+        
+        // 视差效果
+        let parallaxObj = null;
+        
+        function startParallax() {
+            if (parallaxObj) return;
+            const box = document.getElementById('parallaxBox');
+            Animate.set(box, { translateY: 0 });
+            parallaxObj = Animate.parallax(box, { speed: 0.5 });
+        }
+        
+        function stopParallax() {
+            if (parallaxObj) {
+                parallaxObj.destroy();
+                parallaxObj = null;
+                resetBox('parallaxBox');
+            }
+        }
+        
+        // 跑马灯
+        let marqueeObj = null;
+        
+        function startMarquee() {
+            if (marqueeObj) return;
+            const box = document.getElementById('marqueeBox');
+            marqueeObj = Animate.marquee(box, {
+                duration: 10000,
+                speed: 0.5
+            });
+        }
+        
+        function stopMarquee() {
+            if (marqueeObj) {
+                marqueeObj.destroy();
+                marqueeObj = null;
+            }
+        }
+        
+        // 打字机
+        function animateTypewriter() {
+            const box = document.getElementById('typewriter');
+            const original = box.getAttribute('data-text') || '等待打字效果...';
+            box.textContent = '';
+            Animate.typewriter(box, { speed: 50, text: original });
+        }
+        
+        // 缓动函数演示
+        function playEasings() {
+            const bars = ['easeLinear', 'easeInQuad', 'easeOutQuad', 'easeInOutQuad', 'easeBounce'];
+            bars.forEach((id, index) => {
+                setTimeout(() => {
+                    const bar = document.getElementById(id);
+                    bar.style.transform = 'scaleY(3)';
+                    setTimeout(() => {
+                        bar.style.transform = 'scaleY(1)';
+                    }, 500);
+                }, index * 200);
+            });
+        }
+        
+        function playElastic() {
+            const bar = document.getElementById('easeBounce');
+            Animate.to(bar, { scaleY: 3 }, {
+                duration: 300,
+                easing: 'easeOutElastic'
+            }).then(() => {
+                Animate.to(bar, { scaleY: 1 }, { duration: 300 });
+            });
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            playEasings();
+        });
+    </script>
+</body>
+</html>

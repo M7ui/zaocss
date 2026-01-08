@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animat 动画库文档</title>
+    <link rel="stylesheet" href="zaocss.css">
+    <link rel="stylesheet" href="animat.css">
+    <script src="animat.js" defer></script>
+    <style>
+        .animat-doc {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .doc-header {
+            background: linear-gradient(135deg, var(--primary-light) 0%, transparent 100%);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .doc-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .doc-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+        }
+        
+        .description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .code-block code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-property { color: #9cdcfe; }
+        .code-value { color: #4ec9b0; }
+        
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .animation-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: all var(--transition);
+        }
+        
+        .animation-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .animation-preview {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .preview-box {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: var(--border-radius);
+        }
+        
+        .animation-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .animation-class {
+            font-family: monospace;
+            color: var(--primary-color);
+            background: rgba(30, 144, 255, 0.05);
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.875rem;
+        }
+        
+        .api-method {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .method-name {
+            font-family: monospace;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .method-params {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .param {
+            margin-bottom: 0.5rem;
+        }
+        
+        .param-name {
+            font-family: monospace;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .param-type {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .param-desc {
+            color: var(--text-secondary);
+            margin-left: 1rem;
+        }
+        
+        .example {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .example-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        
+        .nav-links a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="container">
+            <a href="index.html" class="nav-logo">Animat</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="docs.html">ZaoCSS 文档</a></li>
+                <li><a href="animat-demo.html">动画演示</a></li>
+                <li><a href="#css-animations">CSS 动画</a></li>
+                <li><a href="#js-api">JS API</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="animat-doc">
+        <header class="doc-header">
+            <h1 class="doc-title">Animat 动画库</h1>
+            <p class="doc-subtitle">一个强大的 CSS + JavaScript 动画库，提供丰富的动画效果和交互功能</p>
+            <div class="nav-links">
+                <a href="#css-animations">CSS 动画类</a>
+                <a href="#js-api">JavaScript API</a>
+                <a href="#usage">使用指南</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- 简介 -->
+            <section class="section">
+                <h2 class="section-title">简介</h2>
+                <p class="description">
+                    Animat 是一个轻量级、高性能的动画库，提供两种使用方式：
+                </p>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary); line-height: 1.7;">
+                    <li><strong>CSS 动画类</strong>：直接添加类名即可使用丰富的预定义动画效果</li>
+                    <li><strong>JavaScript API</strong>：通过 JavaScript 调用，实现更灵活、复杂的动画效果</li>
+                </ul>
+                <p class="description">
+                    所有 CSS 动画默认播放一次后停止，可通过添加 <code>.anim-infinite</code> 类实现循环播放。
+                    库会自动遵循用户的 <code>prefers-reduced-motion</code> 设置，尊重用户的动画偏好。
+                </p>
+            </section>
+
+            <!-- CSS 动画类 -->
+            <section id="css-animations" class="section">
+                <h2 class="section-title">CSS 动画类</h2>
+                <p class="description">
+                    直接添加 CSS 类名即可使用动画效果，无需 JavaScript。所有动画类默认支持无限循环，可通过 <code>.anim-forwards</code> 类改为单次执行。
+                </p>
+
+                <!-- 淡入淡出动画 -->
+                <h3 class="section-subtitle">淡入淡出动画</h3>
+                <div class="animation-grid">
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-fade-in"></div>
+                        </div>
+                        <div class="animation-name">淡入</div>
+                        <code class="animation-class">.anim-fade-in</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-fade-in-down"></div>
+                        </div>
+                        <div class="animation-name">淡入向下</div>
+                        <code class="animation-class">.anim-fade-in-down</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-fade-in-up"></div>
+                        </div>
+                        <div class="animation-name">淡入向上</div>
+                        <code class="animation-class">.anim-fade-in-up</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-fade-in-left"></div>
+                        </div>
+                        <div class="animation-name">淡入向左</div>
+                        <code class="animation-class">.anim-fade-in-left</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-fade-in-right"></div>
+                        </div>
+                        <div class="animation-name">淡入向右</div>
+                        <code class="animation-class">.anim-fade-in-right</code>
+                    </div>
+                </div>
+
+                <!-- 缩放动画 -->
+                <h3 class="section-subtitle">缩放动画</h3>
+                <div class="animation-grid">
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-zoom-in"></div>
+                        </div>
+                        <div class="animation-name">放大进入</div>
+                        <code class="animation-class">.anim-zoom-in</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-pulse"></div>
+                        </div>
+                        <div class="animation-name">脉冲</div>
+                        <code class="animation-class">.anim-pulse</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-breathe"></div>
+                        </div>
+                        <div class="animation-name">呼吸</div>
+                        <code class="animation-class">.anim-breathe</code>
+                    </div>
+                </div>
+
+                <!-- 弹跳动画 -->
+                <h3 class="section-subtitle">弹跳动画</h3>
+                <div class="animation-grid">
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-bounce-in"></div>
+                        </div>
+                        <div class="animation-name">弹跳进入</div>
+                        <code class="animation-class">.anim-bounce-in</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-bounce"></div>
+                        </div>
+                        <div class="animation-name">弹跳</div>
+                        <code class="animation-class">.anim-bounce</code>
+                    </div>
+                </div>
+
+                <!-- 旋转动画 -->
+                <h3 class="section-subtitle">旋转动画</h3>
+                <div class="animation-grid">
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-rotate"></div>
+                        </div>
+                        <div class="animation-name">旋转</div>
+                        <code class="animation-class">.anim-rotate</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-rotate-in"></div>
+                        </div>
+                        <div class="animation-name">旋转进入</div>
+                        <code class="animation-class">.anim-rotate-in</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-swing"></div>
+                        </div>
+                        <div class="animation-name">摇摆</div>
+                        <code class="animation-class">.anim-swing</code>
+                    </div>
+                </div>
+
+                <!-- 其他动画 -->
+                <h3 class="section-subtitle">其他动画</h3>
+                <div class="animation-grid">
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-shake"></div>
+                        </div>
+                        <div class="animation-name">抖动</div>
+                        <code class="animation-class">.anim-shake</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-flash"></div>
+                        </div>
+                        <div class="animation-name">闪烁</div>
+                        <code class="animation-class">.anim-flash</code>
+                    </div>
+                    <div class="animation-card">
+                        <div class="animation-preview">
+                            <div class="preview-box anim-slide-in-left"></div>
+                        </div>
+                        <div class="animation-name">滑入向左</div>
+                        <code class="animation-class">.anim-slide-in-left</code>
+                    </div>
+                </div>
+
+                <!-- 动画控制类 -->
+                <h3 class="section-subtitle">动画控制类</h3>
+                <div class="code-block">
+                    <pre><span class="code-comment">/* 延迟类 */</span>
+<span class="code-property">.anim-delay-100</span> <span class="code-comment">/* 100ms 延迟 */</span>
+<span class="code-property">.anim-delay-200</span> <span class="code-comment">/* 200ms 延迟 */</span>
+<span class="code-property">.anim-delay-300</span> <span class="code-comment">/* 300ms 延迟 */</span>
+<span class="code-property">.anim-delay-500</span> <span class="code-comment">/* 500ms 延迟 */</span>
+<span class="code-property">.anim-delay-1000</span> <span class="code-comment">/* 1000ms 延迟 */</span>
+
+<span class="code-comment">/* 持续时间类 */</span>
+<span class="code-property">.anim-fast</span>     <span class="code-comment">/* 0.15s */</span>
+<span class="code-property">.anim-base</span>     <span class="code-comment">/* 0.3s */</span>
+<span class="code-property">.anim-slow</span>     <span class="code-comment">/* 0.5s */</span>
+<span class="code-property">.anim-slower</span>   <span class="code-comment">/* 0.8s */</span>
+
+<span class="code-comment">/* 填充模式类 */</span>
+<span class="code-property">.anim-forwards</span> <span class="code-comment">/* 保持最终状态 */</span>
+<span class="code-property">.anim-backwards</span> <span class="code-comment">/* 开始前应用初始状态 */</span>
+<span class="code-property">.anim-both</span>     <span class="code-comment">/* 同时应用前后状态 */</span>
+
+<span class="code-comment">/* 循环类 */</span>
+<span class="code-property">.anim-infinite</span> <span class="code-comment">/* 无限循环 */</span>
+<span class="code-property">.anim-loop</span>     <span class="code-comment">/* 强制循环 */</span></pre>
+                </div>
+            </section>
+
+            <!-- JavaScript API -->
+            <section id="js-api" class="section">
+                <h2 class="section-title">JavaScript API</h2>
+                <p class="description">
+                    通过 JavaScript API 可以实现更灵活、复杂的动画效果，支持链式调用和时间轴控制。
+                </p>
+
+                <!-- Animate.to() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.to(element, props, options)</div>
+                    <div class="description">创建从当前状态到目标状态的动画</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">element</span> <span class="param-type">Element</span>
+                            <span class="param-desc">要动画的 DOM 元素</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">props</span> <span class="param-type">Object</span>
+                            <span class="param-desc">动画目标属性</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">options</span> <span class="param-type">Object</span>
+                            <span class="param-desc">动画选项</span>
+                            <div class="method-params">
+                                <div class="param">
+                                    <span class="param-name">duration</span> <span class="param-type">Number</span>
+                                    <span class="param-desc">动画持续时间（毫秒），默认 300</span>
+                                </div>
+                                <div class="param">
+                                    <span class="param-name">easing</span> <span class="param-type">String</span>
+                                    <span class="param-desc">缓动函数，默认 'easeOutQuad'</span>
+                                </div>
+                                <div class="param">
+                                    <span class="param-name">delay</span> <span class="param-type">Number</span>
+                                    <span class="param-desc">动画延迟时间（毫秒），默认 0</span>
+                                </div>
+                                <div class="param">
+                                    <span class="param-name">complete</span> <span class="param-type">Function</span>
+                                    <span class="param-desc">动画完成回调</span>
+                                </div>
+                                <div class="param">
+                                    <span class="param-name">progress</span> <span class="param-type">Function</span>
+                                    <span class="param-desc">动画进度回调</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4>返回值</h4>
+                    <p class="description">Promise<Element> - 动画完成后 resolve</p>
+                    
+                    <div class="example">
+                        <div class="example-title">示例</div>
+                        <div class="code-block">
+                            <pre>Animate.<span class="code-property">to</span>(element, {
+  <span class="code-property">opacity</span>: <span class="code-value">1</span>,
+  <span class="code-property">translateX</span>: <span class="code-value">100</span>,
+  <span class="code-property">scale</span>: <span class="code-value">1.2</span>
+}, {
+  <span class="code-property">duration</span>: <span class="code-value">500</span>,
+  <span class="code-property">easing</span>: <span class="code-string">'easeOutQuad'</span>,
+  <span class="code-property">complete</span>: <span class="code-keyword">function</span>() {
+    console.log(<span class="code-string">'动画完成'</span>);
+  }
+});</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.from() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.from(element, props, options)</div>
+                    <div class="description">创建从指定状态到当前状态的动画</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">element</span> <span class="param-type">Element</span>
+                            <span class="param-desc">要动画的 DOM 元素</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">props</span> <span class="param-type">Object</span>
+                            <span class="param-desc">动画初始属性</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">options</span> <span class="param-type">Object</span>
+                            <span class="param-desc">动画选项，同 Animate.to()</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.fadeIn() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.fadeIn(element, options)</div>
+                    <div class="description">淡入动画</div>
+                </div>
+
+                <!-- Animate.fadeOut() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.fadeOut(element, options)</div>
+                    <div class="description">淡出动画</div>
+                </div>
+
+                <!-- Animate.pulse() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.pulse(element, options)</div>
+                    <div class="description">脉冲动画</div>
+                </div>
+
+                <!-- Animate.shake() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.shake(element, options)</div>
+                    <div class="description">抖动动画</div>
+                </div>
+
+                <!-- Animate.bounce() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.bounce(element, options)</div>
+                    <div class="description">弹跳动画</div>
+                </div>
+
+                <!-- Animate.rotate() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.rotate(element, degrees, options)</div>
+                    <div class="description">旋转动画</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">degrees</span> <span class="param-type">Number</span>
+                            <span class="param-desc">旋转角度</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.countUp() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.countUp(element, options)</div>
+                    <div class="description">数字递增动画</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">options.start</span> <span class="param-type">Number</span>
+                            <span class="param-desc">起始值，默认 0</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">options.end</span> <span class="param-type">Number</span>
+                            <span class="param-desc">结束值，默认 100</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">options.duration</span> <span class="param-type">Number</span>
+                            <span class="param-desc">持续时间（毫秒），默认 2000</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">options.decimal</span> <span class="param-type">Number</span>
+                            <span class="param-desc">小数位数，默认 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.typewriter() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.typewriter(element, options)</div>
+                    <div class="description">打字机效果</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">options.speed</span> <span class="param-type">Number</span>
+                            <span class="param-desc">打字速度（毫秒/字符），默认 50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.timeline() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.timeline()</div>
+                    <div class="description">创建动画时间轴，支持链式调用</div>
+                    
+                    <h4>方法</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">to(element, props, options)</span>
+                            <span class="param-desc">添加到目标状态的动画</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">from(element, props, options)</span>
+                            <span class="param-desc">添加从指定状态的动画</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">call(callback, args)</span>
+                            <span class="param-desc">添加回调函数</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">set(element, props)</span>
+                            <span class="param-desc">立即设置元素属性</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">play()</span>
+                            <span class="param-desc">播放时间轴</span>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <div class="example-title">示例</div>
+                        <div class="code-block">
+                            <pre><span class="code-keyword">const</span> timeline = Animate.<span class="code-property">timeline</span>();
+timeline
+  .<span class="code-property">to</span>(element1, { <span class="code-property">opacity</span>: <span class="code-value">1</span> })
+  .<span class="code-property">to</span>(element2, { <span class="code-property">translateY</span>: <span class="code-value">50</span> })
+  .<span class="code-property">call</span>(<span class="code-keyword">function</span>() {
+    console.log(<span class="code-string">'动画序列完成'</span>);
+  });
+timeline.<span class="code-property">play</span>();</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.parallax() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.parallax(element, options)</div>
+                    <div class="description">视差滚动效果</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">options.speed</span> <span class="param-type">Number</span>
+                            <span class="param-desc">视差速度，默认 0.5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animate.marquee() -->
+                <div class="api-method">
+                    <div class="method-name">Animate.marquee(element, options)</div>
+                    <div class="description">跑马灯效果</div>
+                    
+                    <h4>参数</h4>
+                    <div class="method-params">
+                        <div class="param">
+                            <span class="param-name">options.duration</span> <span class="param-type">Number</span>
+                            <span class="param-desc">持续时间（毫秒），默认 20000</span>
+                        </div>
+                        <div class="param">
+                            <span class="param-name">options.speed</span> <span class="param-type">Number</span>
+                            <span class="param-desc">滚动速度，默认 1</span>
+                        </div>
+                    </div>
+                    
+                    <h4>返回值</h4>
+                    <div class="description">
+                        <code>{ pause(), resume(), destroy() }</code> - 控制对象，支持暂停、恢复和销毁
+                    </div>
+                </div>
+            </section>
+
+            <!-- 使用指南 -->
+            <section id="usage" class="section">
+                <h2 class="section-title">使用指南</h2>
+                
+                <h3 class="section-subtitle">引入方式</h3>
+                <div class="code-block">
+                    <pre><span class="code-comment">&lt;!-- 引入 CSS 动画类 --&gt;</span>
+&lt;link <span class="code-property">rel</span>=<span class="code-string">"stylesheet"</span> <span class="code-property">href</span>=<span class="code-string">"animat.css"</span>&gt;
+
+<span class="code-comment">&lt;!-- 引入 JavaScript API --&gt;</span>
+&lt;script <span class="code-property">src</span>=<span class="code-string">"animat.js"</span> <span class="code-property">defer</span>&gt;&lt;/script&gt;</pre>
+                </div>
+
+                <h3 class="section-subtitle">CSS 动画类用法</h3>
+                <div class="example">
+                    <div class="example-title">示例：单次淡入动画</div>
+                    <div class="code-block">
+                        <pre>&lt;div <span class="code-property">class</span>=<span class="code-string">"anim-fade-in anim-forwards"</span>&gt;内容&lt;/div&gt;</pre>
+                    </div>
+                </div>
+                
+                <div class="example">
+                    <div class="example-title">示例：带延迟的淡入动画</div>
+                    <div class="code-block">
+                        <pre>&lt;div <span class="code-property">class</span>=<span class="code-string">"anim-fade-in-up anim-delay-300 anim-forwards"</span>&gt;内容&lt;/div&gt;</pre>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle">JavaScript API 用法</h3>
+                <div class="example">
+                    <div class="example-title">示例：基础动画</div>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">const</span> element = document.getElementById(<span class="code-string">'target'</span>);
+
+<span class="code-comment">// 淡入动画</span>
+Animate.<span class="code-property">fadeIn</span>(element);
+
+<span class="code-comment">// 脉冲动画</span>
+Animate.<span class="code-property">pulse</span>(element, { <span class="code-property">duration</span>: <span class="code-value">500</span> });</pre>
+                    </div>
+                </div>
+                
+                <div class="example">
+                    <div class="example-title">示例：复杂动画</div>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">const</span> element = document.getElementById(<span class="code-string">'target'</span>);
+
+Animate.<span class="code-property">to</span>(element, {
+  <span class="code-property">opacity</span>: <span class="code-value">1</span>,
+  <span class="code-property">translateX</span>: <span class="code-value">100</span>,
+  <span class="code-property">scale</span>: <span class="code-value">1.2</span>,
+  <span class="code-property">rotate</span>: <span class="code-value">360</span>
+}, {
+  <span class="code-property">duration</span>: <span class="code-value">1000</span>,
+  <span class="code-property">easing</span>: <span class="code-string">'easeOutBack'</span>,
+  <span class="code-property">delay</span>: <span class="code-value">200</span>,
+  <span class="code-property">complete</span>: <span class="code-keyword">function</span>() {
+    console.log(<span class="code-string">'动画完成'</span>);
+  }
+});</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 缓动函数 -->
+            <section class="section">
+                <h2 class="section-title">缓动函数</h2>
+                <p class="description">支持以下缓动函数：</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <span class="tag">linear</span>
+                    <span class="tag">easeInQuad</span>
+                    <span class="tag">easeOutQuad</span>
+                    <span class="tag">easeInOutQuad</span>
+                    <span class="tag">easeInCubic</span>
+                    <span class="tag">easeOutCubic</span>
+                    <span class="tag">easeInOutCubic</span>
+                    <span class="tag">easeInQuart</span>
+                    <span class="tag">easeOutQuart</span>
+                    <span class="tag">easeInOutQuart</span>
+                    <span class="tag">easeInQuint</span>
+                    <span class="tag">easeOutQuint</span>
+                    <span class="tag">easeInOutQuint</span>
+                    <span class="tag">easeInSine</span>
+                    <span class="tag">easeOutSine</span>
+                    <span class="tag">easeInOutSine</span>
+                    <span class="tag">easeInExpo</span>
+                    <span class="tag">easeOutExpo</span>
+                    <span class="tag">easeInOutExpo</span>
+                    <span class="tag">easeInCirc</span>
+                    <span class="tag">easeOutCirc</span>
+                    <span class="tag">easeInOutCirc</span>
+                    <span class="tag">easeInElastic</span>
+                    <span class="tag">easeOutElastic</span>
+                    <span class="tag">easeInBack</span>
+                    <span class="tag">easeOutBack</span>
+                    <span class="tag">easeInOutBack</span>
+                    <span class="tag">bounce</span>
+                    <span class="tag">bounceOut</span>
+                </div>
+            </section>
+
+            <!-- 最佳实践 -->
+            <section class="section">
+                <h2 class="section-title">最佳实践</h2>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary); line-height: 1.7;">
+                    <li>尊重用户的 <code>prefers-reduced-motion</code> 设置（库会自动处理）</li>
+                    <li>避免过度使用动画，只在必要时使用</li>
+                    <li>对于重要内容，使用 <code>.anim-forwards</code> 保持最终状态</li>
+                    <li>使用适当的延迟创建层次感</li>
+                    <li>对于复杂动画，使用 JavaScript API 获得更好的控制</li>
+                    <li>使用时间轴管理多个动画序列</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer style="margin-top: 4rem; padding: 2rem; text-align: center; color: var(--text-secondary); border-top: 1px solid var(--border-color);">
+            <p>Animat 动画库 v1.0.0</p>
+            <p>© 2026 www.zaocss.top</p>
+        </footer>
+    </div>
+</body>
+</html>
